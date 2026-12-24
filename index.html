@@ -616,11 +616,22 @@
             font-size: 0.84rem;
             color: var(--text-primary);
             line-height: 1.6;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            row-gap: 0.15rem;
         }
 
         .skills-val span {
             color: var(--text-muted);
             margin: 0 6px;
+        }
+
+        @media (max-width: 575.98px) {
+            .sticky-note {
+                right: 8px;
+                top: -14px;
+            }
         }
 
         @media (max-width: 767.98px) {
@@ -1204,6 +1215,144 @@
             margin: 0;
         }
 
+        /* ─── Focus & Accessibility ─────────────────── */
+        a:focus-visible,
+        button:focus-visible,
+        .form-control:focus-visible,
+        .navbar-toggler:focus-visible {
+            outline: 2px solid var(--accent-sage);
+            outline-offset: 3px;
+        }
+
+        /* ─── Services Section ───────────────────────── */
+        .services-intro {
+            font-family: var(--font-sans);
+            font-size: 0.98rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: -0.9rem 0 2.4rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-problem {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .service-deliverables {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.15rem;
+            display: grid;
+            gap: 0.42rem;
+        }
+
+        .service-deliverables li {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .service-deliverables li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.58em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent-sage);
+            opacity: 0.75;
+        }
+
+        .service-expect {
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin: 0 0 1.25rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .service-expect strong {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .service-mentoring {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.85rem 2rem;
+        }
+
+        .service-mentoring-body {
+            flex: 1 1 380px;
+        }
+
+        .service-mentoring-topics {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .service-mentoring-topics span {
+            color: var(--accent-sage);
+            margin: 0 6px;
+        }
+
+        .services-scope-note {
+            margin-top: 2rem;
+            padding: 16px 20px;
+            border-left: 2px solid var(--accent-amber);
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 0 10px 10px 0;
+            font-family: var(--font-sans);
+            font-size: 0.86rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+        }
+
+        .services-cta-wrap {
+            margin-top: 2.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem 1.5rem;
+        }
+
+        .services-cta-text {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        @media (max-width: 767.98px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* ─── Scroll Reveal ──────────────────────────── */
         .reveal {
             opacity: 0;
@@ -1214,6 +1363,34 @@
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .marquee-track,
+            .status-dot {
+                animation: none !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .project-card,
+            .btn-sage-pill,
+            .btn-outline-pill,
+            .cert-row,
+            .sticky-note,
+            .id-card-photo-badge,
+            .lang-bar-fill,
+            .skill-bar-fill {
+                transition: none !important;
+            }
         }
     </style>
 </head>
@@ -1240,6 +1417,9 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#projects">Work</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#accolades">Accolades</a>
@@ -1818,8 +1998,8 @@
 
             <!-- Toggle & GitHub Link -->
             <div class="project-toggle-wrap">
-                <button id="toggleProjectsBtn" class="btn-outline-pill mb-3" type="button">
-                    <i class="fas fa-plus me-1" id="toggleProjectsIcon"></i> Show All 12 Projects
+                <button id="toggleProjectsBtn" class="btn-outline-pill mb-3" type="button" aria-expanded="false">
+                    <i class="fas fa-plus me-1" aria-hidden="true"></i> Show All 12 Projects
                 </button>
                 <div>
                     <a href="https://github.com/Knight6azer" target="_blank" rel="noopener" class="btn-ghost-link"
@@ -1827,6 +2007,258 @@
                         More of my work on GitHub &rarr;
                     </a>
                 </div>
+            </div>
+
+        </div><!-- /container -->
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         SERVICES SECTION (Freelance Services)
+    ════════════════════════════════════════════════ -->
+    <section id="services" class="site-section reveal">
+        <div class="container">
+            <div class="section-eyebrow">
+                WHAT I CAN HELP WITH
+            </div>
+            <h2 class="section-heading">
+                Practical solutions, <em>thoughtfully built</em>.
+            </h2>
+            <p class="services-intro">
+                I help individuals and small teams simplify data workflows, automate repetitive tasks and explore
+                practical technology solutions through clearly scoped projects.
+            </p>
+
+            <div class="services-grid">
+
+                <!-- 01: Data Analytics -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-card-header">
+                            <span class="project-card-num">01 / 06</span>
+                        </div>
+                        <h3 class="project-title">Data Analytics</h3>
+                        <p class="service-problem">
+                            Turn messy spreadsheets or raw records into structured summaries and clear visual findings.
+                        </p>
+                        <ul class="service-deliverables">
+                            <li>Excel and Google Sheets data cleaning</li>
+                            <li>SQL queries and data extraction</li>
+                            <li>Exploratory data analysis and visualization</li>
+                            <li>Sales and customer data summaries</li>
+                            <li>KPI tracking and recurring reports</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="service-expect">
+                            <strong>What to expect:</strong> Cleaned files, readable charts, and a straightforward
+                            summary of what the data shows.
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Excel</span>
+                            <span class="project-tag">Google Sheets</span>
+                            <span class="project-tag">SQL</span>
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">Pandas</span>
+                            <span class="project-tag">Matplotlib</span>
+                            <span class="project-tag">Seaborn</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 02: Python Automation -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-card-header">
+                            <span class="project-card-num">02 / 06</span>
+                        </div>
+                        <h3 class="project-title">Python Automation</h3>
+                        <p class="service-problem">
+                            Cut down repetitive manual work across spreadsheets, folders, and recurring data tasks.
+                        </p>
+                        <ul class="service-deliverables">
+                            <li>Repetitive-task automation scripts</li>
+                            <li>Spreadsheet and CSV batch processing</li>
+                            <li>File organization and report generation</li>
+                            <li>Simple API-connected workflows</li>
+                            <li>Basic notifications and data-processing utilities</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="service-expect">
+                            <strong>What to expect:</strong> Practical, readable scripts scoped to one workflow, with
+                            basic setup and usage notes.
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">CSV / Excel</span>
+                            <span class="project-tag">REST APIs</span>
+                            <span class="project-tag">Scripting</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 03: Dashboards and Reporting -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-card-header">
+                            <span class="project-card-num">03 / 06</span>
+                        </div>
+                        <h3 class="project-title">Dashboards and Reporting</h3>
+                        <p class="service-problem">
+                            Bring scattered numbers into organized, easy-to-review reports and simple trackers.
+                        </p>
+                        <ul class="service-deliverables">
+                            <li>Spreadsheet-based KPI trackers</li>
+                            <li>Data summaries and visual reporting</li>
+                            <li>Recurring report templates</li>
+                            <li>Structured business reports</li>
+                            <li>Basic analytical dashboards</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="service-expect">
+                            <strong>What to expect:</strong> Clear, reusable reporting templates built around the
+                            tools and data formats you already have.
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Excel</span>
+                            <span class="project-tag">Google Sheets</span>
+                            <span class="project-tag">Matplotlib</span>
+                            <span class="project-tag">Seaborn</span>
+                            <span class="project-tag">Streamlit</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 04: Machine Learning and AI Prototypes -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-card-header">
+                            <span class="project-card-num">04 / 06</span>
+                        </div>
+                        <h3 class="project-title">Machine Learning and AI Prototypes</h3>
+                        <p class="service-problem">
+                            Explore whether your dataset or idea fits a basic ML model, NLP workflow, or LLM demo.
+                        </p>
+                        <ul class="service-deliverables">
+                            <li>Data preprocessing and feature engineering</li>
+                            <li>Basic classification, regression, and clustering experiments</li>
+                            <li>Model evaluation and comparison</li>
+                            <li>NLP and text-classification prototypes</li>
+                            <li>Scoped LLM and chatbot demonstrations</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="service-expect">
+                            <strong>What to expect:</strong> Exploratory notebooks or working prototypes with honest
+                            evaluation results—not enterprise deployments or guaranteed accuracy.
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">Scikit-Learn</span>
+                            <span class="project-tag">NLP</span>
+                            <span class="project-tag">Hugging Face</span>
+                            <span class="project-tag">Prototypes</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 05: Web and API Prototypes -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-card-header">
+                            <span class="project-card-num">05 / 06</span>
+                        </div>
+                        <h3 class="project-title">Web and API Prototypes</h3>
+                        <p class="service-problem">
+                            Package a small script, workflow, or concept into a lightweight browser-based utility.
+                        </p>
+                        <ul class="service-deliverables">
+                            <li>Simple Python Flask applications</li>
+                            <li>Basic REST API integrations</li>
+                            <li>Database-connected prototypes where supported</li>
+                            <li>Small internal utilities and simple features</li>
+                            <li>Basic bug fixing and deployment assistance</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="service-expect">
+                            <strong>What to expect:</strong> Small, maintainable prototypes with clean code—focused on
+                            scoped utilities rather than complex cloud infrastructure.
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Flask</span>
+                            <span class="project-tag">REST APIs</span>
+                            <span class="project-tag">SQL</span>
+                            <span class="project-tag">PostgreSQL</span>
+                            <span class="project-tag">MongoDB</span>
+                            <span class="project-tag">HTML / CSS</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 06: IoT and Embedded Solutions -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-card-header">
+                            <span class="project-card-num">06 / 06</span>
+                        </div>
+                        <h3 class="project-title">IoT and Embedded Solutions</h3>
+                        <p class="service-problem">
+                            Connect sensors and microcontrollers for learning builds, logging, or basic automation.
+                        </p>
+                        <ul class="service-deliverables">
+                            <li>Arduino-based prototypes and sensor integration</li>
+                            <li>Sensor-data collection, monitoring, and logging</li>
+                            <li>Simple alerts and basic automation logic</li>
+                            <li>Hardware-software integration assistance</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="service-expect">
+                            <strong>What to expect:</strong> Academic or proof-of-concept prototypes with documented
+                            code and wiring—distinct from commercially certified hardware systems.
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Arduino</span>
+                            <span class="project-tag">ESP32</span>
+                            <span class="project-tag">Sensors</span>
+                            <span class="project-tag">TinkerCad</span>
+                            <span class="project-tag">Wokwi</span>
+                            <span class="project-tag">Python</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div><!-- /services-grid -->
+
+            <!-- Secondary Optional Service: Beginner Mentoring -->
+            <div class="edu-box service-mentoring">
+                <div class="service-mentoring-body">
+                    <div class="edu-box-eyebrow">optional · beginner mentoring</div>
+                    <h3 class="edu-box-title" style="font-size: 1.15rem;">Introductory learning &amp; project guidance</h3>
+                    <p class="edu-box-sub mb-2">
+                        For students and beginners who want clear, practical walkthroughs to build confidence with core
+                        fundamentals or plan an academic or personal project.
+                    </p>
+                    <p class="service-mentoring-topics">
+                        Python fundamentals<span>·</span>SQL basics<span>·</span>Excel &amp; data analysis<span>·</span>Beginner ML concepts<span>·</span>Project guidance
+                    </p>
+                </div>
+            </div>
+
+            <!-- Scope Note -->
+            <p class="services-scope-note">
+                Every engagement begins with a discussion of requirements, available data, tools, scope, timeline and
+                deliverables. Larger or specialized requirements are evaluated separately before acceptance.
+            </p>
+
+            <!-- CTA -->
+            <div class="services-cta-wrap">
+                <p class="services-cta-text">Have a task in mind? Let's discuss it.</p>
+                <a href="#contact" class="btn-sage-pill">
+                    Get in touch <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
             </div>
 
         </div><!-- /container -->
@@ -2411,7 +2843,7 @@
                         </div>
                     </div>
                 </form>
-                <div id="form-message" class="mt-3 text-center"></div>
+                <div id="form-message" class="mt-3 text-center" role="status" aria-live="polite"></div>
             </div>
 
         </div><!-- /container -->
@@ -2460,8 +2892,16 @@
             e.preventDefault();
             const btn = document.getElementById('sendBtn');
             const messageDiv = document.getElementById('form-message');
+            const nameVal = document.getElementById('name').value.trim();
+            const emailVal = document.getElementById('email').value.trim();
+            const msgVal = document.getElementById('message').value.trim();
 
-            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending...';
+            if (!nameVal || !emailVal || !msgVal) {
+                messageDiv.innerHTML = '<div class="alert alert-danger mt-3" style="background:rgba(239,68,68,0.15);border:1px solid #ef4444;color:#f4ede4;"><i class="fas fa-exclamation-circle me-2" style="color:#ef4444;" aria-hidden="true"></i>Please fill in your name, email address, and message.</div>';
+                return;
+            }
+
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Sending...';
             btn.disabled = true;
             messageDiv.innerHTML = '';
 
@@ -2469,9 +2909,9 @@
             const templateID = "template_ox6qwet";
 
             emailjs.send(serviceID, templateID, {
-                name: document.getElementById('name').value,
-                email: document.getElementById('email').value,
-                message: document.getElementById('message').value
+                name: nameVal,
+                email: emailVal,
+                message: msgVal
             }).then(() => {
                 messageDiv.innerHTML = '<div class="alert alert-success mt-3" style="background:rgba(155,215,158,0.15);border:1px solid #9bd79e;color:#f4ede4;"><i class="fas fa-check-circle me-2" style="color:#9bd79e;"></i>Message sent successfully! I will get back to you soon.</div>';
                 document.getElementById('contactForm').reset();
@@ -2489,7 +2929,6 @@
     <script>
         (function () {
             const btn = document.getElementById('toggleProjectsBtn');
-            const icon = document.getElementById('toggleProjectsIcon');
             const extraProjects = document.querySelectorAll('.project-extra');
             let isExpanded = false;
 
@@ -2503,10 +2942,11 @@
                             card.classList.add('d-none');
                         }
                     });
+                    btn.setAttribute('aria-expanded', String(isExpanded));
                     if (isExpanded) {
-                        btn.innerHTML = '<i class="fas fa-minus me-1"></i> Show Fewer Projects';
+                        btn.innerHTML = '<i class="fas fa-minus me-1" aria-hidden="true"></i> Show Fewer Projects';
                     } else {
-                        btn.innerHTML = '<i class="fas fa-plus me-1"></i> Show All 12 Projects';
+                        btn.innerHTML = '<i class="fas fa-plus me-1" aria-hidden="true"></i> Show All 12 Projects';
                     }
                 });
             }
@@ -2642,12 +3082,19 @@
                     ctx.fillText(p.text, p.px, p.py);
                 });
 
-                angleX += rotX;
-                angleY += rotY;
-                requestAnimationFrame(draw);
+                if (!prefersReducedMotion) {
+                    angleX += rotX;
+                    angleY += rotY;
+                    requestAnimationFrame(draw);
+                }
             }
 
-            window.addEventListener('resize', resize);
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            window.addEventListener('resize', () => {
+                resize();
+                if (prefersReducedMotion) draw();
+            });
             resize();
             draw();
         })();
